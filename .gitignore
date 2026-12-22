@@ -1,0 +1,12 @@
+# Dados e lexicos de terceiros: nao redistribuir (licencas e termos do X/Twitter)
+dados/
+*.parquet
+*.rds
+*.Rds
+# LLM/BERTimbau: pesos de modelo
+modelos/
+__pycache__/
+.Rproj.user/
+.Rhistory
+.RData
+.env

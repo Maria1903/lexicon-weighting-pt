@@ -1,0 +1,6 @@
+lexico,termos,unigramas,minimo,maximo
+OpLexicon,31944,29824,-1,1
+SentiLex-PT02,7007,6109,-1,1
+VADER-PT,5263,4984,-0.975,0.85
+ANEW-Br,348,348,-0.9475,0.9424999999999999
+NRC EmoLex-PT,4534,4300,-1,1
