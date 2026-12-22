@@ -57,3 +57,7 @@ Rscript R/08_llm_zeroshot.R RePro qwen2.5:7b-instruct
 ```
 
 Their predictions are included in the tables automatically when present. Package versions are in `resultados/versoes.txt`.
+
+## License
+
+The code is released under the [MIT License](LICENSE). The corpora and lexicons are not included and remain under the terms of their authors.
