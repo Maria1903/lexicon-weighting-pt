@@ -30,7 +30,7 @@ Set the environment variable `LEXPT_DADOS` to a folder containing:
 | `olist_order_reviews_dataset.csv` | https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce |
 | `lexicos/SentiLex-PT02.txt` | SentiLex-PT 02 (Silva, Carvalho & Sarmento, 2012) |
 | `lexicos/Portuguese-NRC-EmoLex.txt` | NRC Word-Emotion Association Lexicon (request from its authors) |
-| `lexicos/VADER.txt` | Portuguese translation of the VADER lexicon |
+| `lexicos/VADER.txt` | VADER (Hutto & Gilbert, 2014) in its Portuguese adaptation, [LeIA](https://github.com/rafjaa/LeIA) (Almeida, 2018), file `vader_lexicon_ptbr.txt` |
 | `lexicos/ANEW.csv` | Subset of ANEW-Br (Kristensen et al., 2011) |
 
 OpLexicon v3.0 comes from the R package `lexiconPT`. The public test partition of TweetSentBR goes to `dados/tweetsentbr/test.parquet` (https://huggingface.co/datasets/eduagarcia/tweetsentbr_fewshot).
