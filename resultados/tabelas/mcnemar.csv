@@ -17,6 +17,7 @@ RePro,completa,produto_vs_outros,produto,super_sbm,162,57,7.554853454263817e-13,
 RePro,completa,produto_vs_outros,produto,votacao,1195,276,2.7403466949082596e-136,1.644208016944956e-135
 RePro,completa,produto_vs_outros,produto,trilex_adaptado,805,119,8.638958190882054e-126,4.319479095441027e-125
 RePro,completa,referencias_vs_iguais,oraculo,iguais,436,424,0.7076116852933498,0.7076116852933498
+RePro,completa,referencias_vs_iguais,bertimbau,iguais,1359,51,0,0
 RePro,completa,referencias_vs_iguais,bertimbau_lr,iguais,1315,96,3.1803981213715037e-274,9.54119436411451e-274
 RePro,completa,referencias_vs_iguais,tfidf_lr,iguais,1218,162,1.7291987518147438e-200,3.4583975036294876e-200
 RePro,basica,vs_iguais,cobertura,iguais,232,126,2.281668960217866e-8,1.1408344801089331e-7
@@ -37,6 +38,7 @@ RePro,basica,produto_vs_outros,produto,super_sbm,192,79,5.032115500085166e-12,2.
 RePro,basica,produto_vs_outros,produto,votacao,1509,286,2.1702712516088706e-200,1.3021627509653223e-199
 RePro,basica,produto_vs_outros,produto,trilex_adaptado,913,153,2.7926702164988132e-132,1.3963351082494067e-131
 RePro,basica,referencias_vs_iguais,oraculo,iguais,333,383,0.0669934319729987,0.0669934319729987
+RePro,basica,referencias_vs_iguais,bertimbau,iguais,1683,58,0,0
 RePro,basica,referencias_vs_iguais,bertimbau_lr,iguais,1640,104,0,0
 RePro,basica,referencias_vs_iguais,tfidf_lr,iguais,1534,161,5.126117577288947e-281,1.0252235154577894e-280
 Olist,completa,vs_iguais,cobertura,iguais,209,161,0.014438538898679378,0.10106977229075564
@@ -57,6 +59,7 @@ Olist,completa,produto_vs_outros,produto,super_sbm,181,125,0.0016224627058029591
 Olist,completa,produto_vs_outros,produto,votacao,1844,1458,1.980987618427907e-11,9.904938092139536e-11
 Olist,completa,produto_vs_outros,produto,trilex_adaptado,688,441,1.9787664014436817e-13,1.187259840866209e-12
 Olist,completa,referencias_vs_iguais,oraculo,iguais,1009,1043,0.4663204855708966,0.4663204855708966
+Olist,completa,referencias_vs_iguais,bertimbau,iguais,2670,747,2.2438413456168296e-251,8.975365382467318e-251
 Olist,completa,referencias_vs_iguais,bertimbau_lr,iguais,2594,822,9.667651614100636e-212,2.900295484230191e-211
 Olist,completa,referencias_vs_iguais,tfidf_lr,iguais,2581,1017,1.0457913379676056e-154,2.091582675935211e-154
 Olist,basica,vs_iguais,cobertura,iguais,280,252,0.24173306140921072,1
@@ -77,6 +80,7 @@ Olist,basica,produto_vs_outros,produto,super_sbm,263,248,0.5357444395302414,1
 Olist,basica,produto_vs_outros,produto,votacao,2009,1554,2.6160556672710575e-14,1.3080278336355286e-13
 Olist,basica,produto_vs_outros,produto,trilex_adaptado,824,531,1.6753058460233772e-15,1.0051835076140263e-14
 Olist,basica,referencias_vs_iguais,oraculo,iguais,756,760,0.9385872609764871,0.9385872609764871
+Olist,basica,referencias_vs_iguais,bertimbau,iguais,2855,757,4.792149143086032e-284,1.9168596572344128e-283
 Olist,basica,referencias_vs_iguais,bertimbau_lr,iguais,2783,836,5.159543949676682e-242,1.5478631849030048e-241
 Olist,basica,referencias_vs_iguais,tfidf_lr,iguais,2727,988,6.369479094751416e-186,1.2738958189502831e-185
 TweetSentBR,completa,vs_iguais,cobertura,iguais,26,41,0.08643723427347126,0.6914978741877701
@@ -97,6 +101,7 @@ TweetSentBR,completa,produto_vs_outros,produto,super_sbm,22,28,0.479887661698328
 TweetSentBR,completa,produto_vs_outros,produto,votacao,402,246,9.486128922611426e-10,5.691677353566855e-9
 TweetSentBR,completa,produto_vs_outros,produto,trilex_adaptado,128,125,0.8999710420105735,1
 TweetSentBR,completa,referencias_vs_iguais,oraculo,iguais,83,101,0.2099955388881729,0.2099955388881729
+TweetSentBR,completa,referencias_vs_iguais,bertimbau,iguais,512,210,5.62993531079777e-30,2.251974124319108e-29
 TweetSentBR,completa,referencias_vs_iguais,bertimbau_lr,iguais,531,241,6.403081777600517e-26,1.920924533280155e-25
 TweetSentBR,completa,referencias_vs_iguais,tfidf_lr,iguais,472,334,1.3190868793384222e-6,2.6381737586768444e-6
 TweetSentBR,basica,vs_iguais,cobertura,iguais,44,50,0.6062959376939662,1
@@ -117,5 +122,6 @@ TweetSentBR,basica,produto_vs_outros,produto,super_sbm,27,35,0.3741517124047967,
 TweetSentBR,basica,produto_vs_outros,produto,votacao,445,263,7.945442463890419e-12,4.767265478334252e-11
 TweetSentBR,basica,produto_vs_outros,produto,trilex_adaptado,135,124,0.5344378410006977,1
 TweetSentBR,basica,referencias_vs_iguais,oraculo,iguais,99,97,0.9430808925651973,0.9430808925651973
+TweetSentBR,basica,referencias_vs_iguais,bertimbau,iguais,543,207,1.3869796534190626e-35,5.54791861367625e-35
 TweetSentBR,basica,referencias_vs_iguais,bertimbau_lr,iguais,557,233,2.0129175722417255e-31,6.038752716725176e-31
 TweetSentBR,basica,referencias_vs_iguais,tfidf_lr,iguais,490,318,1.5608158616675853e-9,3.1216317233351706e-9
