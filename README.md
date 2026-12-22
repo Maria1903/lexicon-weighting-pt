@@ -16,7 +16,7 @@ Five lexicons are combined under eight label-free weighting schemes (coverage, i
 | `R/06_inferencia.R` | Paired bootstrap, McNemar, Holm, thresholds, transfer |
 | `R/07_figuras_tabelas.R` | Figures and LaTeX tables of the article |
 | `R/08_llm_zeroshot.R` | Optional: local zero-shot LLM through Ollama |
-| `python/bertimbau_cv.py` | Optional: fine-tuned BERTimbau on the same folds (GPU) |
+| `R/09_bertimbau.R` | Optional: BERTimbau through reticulate, frozen (CPU) or fine-tuned (GPU), same folds |
 | `testes/validar_dea.R` | Checks of the DEA components, metrics, negation, and inflection |
 | `resultados/` | Aggregated tables, figures, and predictions (no text) |
 
@@ -41,7 +41,7 @@ More lexicons can be added as CSV files with columns `word,polarity` (polarity i
 
 ```r
 install.packages(c("deaR", "glmnet", "text2vec", "lexiconPT", "nanoparquet", "dplyr", "tidyr",
-                   "readr", "stringr", "stringi", "ggplot2", "httr2"))
+                   "readr", "stringr", "stringi", "ggplot2", "httr2", "reticulate"))
 ```
 ```sh
 Rscript run_all.R
@@ -50,8 +50,8 @@ Rscript run_all.R
 Optional references, run after `R/02_preparar_corpora.R` and before `R/06_inferencia.R`:
 
 ```sh
-pip install -r python/requirements.txt
-python python/bertimbau_cv.py --corpus RePro        # also Olist and TweetSentBR
+Rscript R/09_bertimbau.R RePro congelado   # frozen encoder + logistic regression (CPU); also Olist, TweetSentBR
+Rscript R/09_bertimbau.R RePro ajuste      # fine-tuning (GPU)
 ollama pull qwen2.5:7b-instruct
 Rscript R/08_llm_zeroshot.R RePro qwen2.5:7b-instruct
 ```

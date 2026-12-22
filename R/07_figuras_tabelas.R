@@ -3,7 +3,7 @@ le <- \(f) read_csv(file.path(DIR_TAB, f), show_col_types = FALSE)
 DIR_TEX <- "resultados/tex"; dir.create(DIR_TEX, showWarnings = FALSE)
 ROT <- c(iguais = "Equal weights", cobertura = "Coverage", intensidade = "Intensity", entropia = "Entropy", critic = "CRITIC",
   concordancia = "Agreement", sbm = "SBM", super_sbm = "Super-SBM", produto = "Product $\\rho^{*}\\delta$", votacao = "Majority voting",
-  trilex_adaptado = "TriLex (adapted)", oraculo = "Label-tuned weights", tfidf_lr = "TF-IDF + LR", bertimbau = "BERTimbau",
+  trilex_adaptado = "TriLex (adapted)", oraculo = "Label-tuned weights", tfidf_lr = "TF-IDF + LR", bertimbau = "BERTimbau (fine-tuned)", bertimbau_lr = "BERTimbau (frozen) + LR",
   llm_zeroshot = "Zero-shot LLM", media_rd = "Mean $(\\rho^{*}+\\delta)/2$", geometrica = "Geometric $\\sqrt{\\rho^{*}\\delta}$", min_rd = "Minimum")
 rot <- \(x) ifelse(x %in% names(ROT), ROT[x], x); rfig <- \(x) str_replace(rot(x), " \\$.*", " rule")
 TINTA <- "#1a1a1a"; CINZA <- "#6b6b6b"; COR <- c("#257de0", "#f47230", "#00b894")
@@ -29,10 +29,10 @@ salvar(ggplot(f3, aes(diferenca, met)) + geom_vline(xintercept = 0, colour = CIN
   facet_wrap(~fc(corpus)) + labs(x = "MCC difference from equal weights (95% paired bootstrap CI)", y = NULL, fill = NULL) + tema, "fig_diferencas", 6.6, 3)
 
 # Fig. 4: magnitude comparada das decisoes de projeto
-ef <- bind_rows(bo |> filter(config == "completa", metrica == "mcc", b == "iguais", a %in% c("produto", "oraculo", "tfidf_lr", "bertimbau", "llm_zeroshot")) |>
-    transmute(corpus, q = c(produto = "Label-free weights (product rule)", oraculo = "Label-tuned weights", tfidf_lr = "Supervised TF-IDF + LR", bertimbau = "Fine-tuned BERTimbau", llm_zeroshot = "Zero-shot LLM")[a], diferenca, ic_inf, ic_sup),
+ef <- bind_rows(bo |> filter(config == "completa", metrica == "mcc", b == "iguais", a %in% c("produto", "oraculo", "tfidf_lr", "bertimbau_lr", "bertimbau", "llm_zeroshot")) |>
+    transmute(corpus, q = c(produto = "Label-free weights (product rule)", oraculo = "Label-tuned weights", tfidf_lr = "Supervised TF-IDF + LR", bertimbau = "Fine-tuned BERTimbau", bertimbau_lr = "Frozen BERTimbau + LR", llm_zeroshot = "Zero-shot LLM")[a], diferenca, ic_inf, ic_sup),
   le("efeito_preprocessamento.csv") |> filter(metodo == "iguais", metrica == "mcc") |> transmute(corpus, q = "Negation and inflection handling", diferenca, ic_inf, ic_sup))
-niv <- c("Label-free weights (product rule)", "Label-tuned weights", "Negation and inflection handling", "Supervised TF-IDF + LR", "Zero-shot LLM", "Fine-tuned BERTimbau")
+niv <- c("Label-free weights (product rule)", "Label-tuned weights", "Negation and inflection handling", "Supervised TF-IDF + LR", "Zero-shot LLM", "Frozen BERTimbau + LR", "Fine-tuned BERTimbau")
 salvar(ggplot(mutate(ef, q = factor(q, rev(niv))), aes(diferenca, q)) + geom_vline(xintercept = 0, colour = CINZA, linewidth = .4) + geom_linerange(aes(xmin = ic_inf, xmax = ic_sup), colour = COR[1], linewidth = .7) +
   geom_point(colour = COR[1], size = 2.2) + facet_wrap(~fc(corpus)) + scale_x_continuous(breaks = seq(0, 1, .1)) + labs(x = "MCC change relative to an equal-weight ensemble (95% CI)", y = NULL) + tema, "fig_magnitude", 6.6, 2.4)
 
@@ -41,14 +41,14 @@ n3 <- \(x) sub("^-", "$-$", sub("^(-?)0\\.", "\\1.", sub("^-0\\.000$", "0.000", 
 tex <- \(l, arq) writeLines(l, file.path(DIR_TEX, arq), useBytes = TRUE)
 corpo <- \(d) apply(d, 1, \(r) paste0(paste(trimws(r), collapse = " & "), " \\\\"))
 blocos <- \(d) unlist(lapply(CORPORA, \(k) { x <- d[d$corpus == k, ]; x$corpus <- c(k, rep("", nrow(x) - 1)); c(corpo(as.matrix(x)), if (k != tail(CORPORA, 1)) "\\addlinespace") }))
-met_ord <- c("iguais","cobertura","intensidade","entropia","critic","concordancia","sbm","super_sbm","produto","votacao","trilex_adaptado","oraculo","llm_zeroshot","tfidf_lr","bertimbau")
+met_ord <- c("iguais","cobertura","intensidade","entropia","critic","concordancia","sbm","super_sbm","produto","votacao","trilex_adaptado","oraculo","llm_zeroshot","tfidf_lr","bertimbau_lr","bertimbau")
 desemp <- \(cfg, ms) { d <- de |> filter(config == cfg, metodo %in% ms) |> mutate(o = match(metodo, ms)) |> arrange(fc(corpus), o)
-  semr <- !d$metodo %in% c("oraculo", "tfidf_lr", "bertimbau", "llm_zeroshot")
+  semr <- !d$metodo %in% c("oraculo", "tfidf_lr", "bertimbau_lr", "bertimbau", "llm_zeroshot")
   v <- c("acuracia","acuracia_bal","macro_prec","macro_f1","mcc","rec_neu"); s <- sapply(v, \(j) n3(d[[j]]))
   for (k in CORPORA) for (j in head(v, 5)) { i <- which(d$corpus == k & semr); h <- i[s[i, j] == max(s[i, j])]; s[h, j] <- paste0("\\textbf{", s[h, j], "}") }
   data.frame(corpus = d$corpus, m = rot(d$metodo), s) }
 tex(blocos(desemp("completa", met_ord)), "desempenho.tex")
-tex(blocos(desemp("basica", met_ord[!met_ord %in% c("tfidf_lr","bertimbau","llm_zeroshot")])), "desempenho_basica.tex")
+tex(blocos(desemp("basica", met_ord[!met_ord %in% c("tfidf_lr","bertimbau_lr","bertimbau","llm_zeroshot")])), "desempenho_basica.tex")
 tex(blocos(desemp("completa", names(readRDS(file.path(DIR_PROC, "lexicos.rds"))))), "lexicos_individuais.tex")
 tex(blocos(cr |> filter(config == "completa") |> transmute(corpus, lexico, n3(dispersao), n3(cobertura), n3(intensidade), paste0(formatC(100 * sem_match, digits = 1, format = "f"), "\\%"))), "criterios.tex")
 f2d <- \(x) formatC(x, digits = 2, format = "f")
